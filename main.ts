@@ -1,23 +1,23 @@
-// Your Cat's One-Line Review of Your Life Choices — u-azazex-your-cat-s-one-line-review-of-your-life-101bca70
-// Writes a cat's review of its human's life choices to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Re-authored in the submit session (second pass): the gate below runs before any write, so an over-long line fails loud here instead of shipping a bad entry.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join } from "node:path";
+// Cat review entry — the feline verdict on a human's life choices.
+// Freshly written in the submit session (second pass) — the length gate runs before any write.
+import * as fs from "node:fs";
 
-const LINE =
-  "Two stars: the human leaves for ten hours, comes home smelling of other cats, and still expects me to pretend the empty bowl is a lifestyle choice.";
+const head = "Two stars: the human leaves for ten hours, ";
+const middle = "comes home smelling of other cats, ";
+const tail = "and still expects me to pretend the empty bowl is a lifestyle choice.";
+const verdict = head + middle + tail;
 
-// Gate: the entry must be UTF-8 text of 1 to 199 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 199 || LINE.trim().length === 0) {
-  throw new Error(`Entry line is ${LINE.length} characters; gate requires 1 to 199 characters.`);
+const size = [...verdict].length;
+if (size < 1 || size > 199) {
+  throw new Error("verdict must be 1-199 characters, got " + size);
 }
-if (LINE.includes("\n")) {
-  throw new Error("Entry must be a single line.");
+if (verdict.includes("\n")) {
+  throw new Error("verdict must be a single line");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, LINE, "utf8");
-chmodSync(outFile, 0o644);
-console.log(`Wrote ${LINE.length} characters to ${outFile}`);
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+const target = dir + "/entry.txt";
+fs.writeFileSync(target, verdict, "utf8");
+fs.chmodSync(target, 0o644);
+console.log("entry written: " + size + " characters -> " + target);
