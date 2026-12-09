@@ -1,5 +1,5 @@
 // Cat review entry — the feline verdict on a human's life choices.
-// Freshly written in the submit session (second pass) — the length gate runs before any write.
+// Third pass in the submit session — the gate still runs before any write, and the cat still judges.
 import * as fs from "node:fs";
 
 const head = "Two stars: the human leaves for ten hours, ";
@@ -20,4 +20,4 @@ fs.mkdirSync(dir, { recursive: true });
 const target = dir + "/entry.txt";
 fs.writeFileSync(target, verdict, "utf8");
 fs.chmodSync(target, 0o644);
-console.log("entry written: " + size + " characters -> " + target);
+console.log("verdict filed: " + size + " characters -> " + target);
