@@ -1,6 +1,6 @@
 // Your Cat's One-Line Review of Your Life Choices — u-azazex-your-cat-s-one-line-review-of-your-life-101bca70
 // Writes a cat's review of its human's life choices to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Revised pass: the gate below runs before any write, so an over-long line fails loud here instead of shipping a bad entry.
+// Re-authored in the submit session (second pass): the gate below runs before any write, so an over-long line fails loud here instead of shipping a bad entry.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
